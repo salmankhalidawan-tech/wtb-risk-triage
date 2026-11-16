@@ -1,6 +1,6 @@
 # Risk-controlled triage of wind turbine blade defects (WTBs2025)
 
-Code, notebooks and saved results for the paper *Risk-Controlled Triage of Wind Turbine Blade Defects with a Detector Ensemble: A Leakage-Aware Study on WTBs2025* (Muhammad Salman Khalid Awan, Maria Tariq; Lahore Garrison University).
+Code, notebooks and saved results for the paper *Risk-Controlled Triage of Wind Turbine Blade Defects with a Detector Ensemble: A Leakage-Aware Study on WTBs2025* (Maria Tariq, Muhammad Salman Khalid Awan; Lahore Garrison University).
 
 The study audits the open WTBs2025 dataset (near-duplicate images, duplicate boxes, label problems), builds a grouped, leakage-aware split, trains YOLO11s (640 px and 960 px) and RT-DETR-l detectors, and adds an image-level gate that sets a confidence cutoff per defect class from calibration images so that a target share (80 percent) of damaged images is flagged for review.
 
@@ -11,7 +11,7 @@ The study audits the open WTBs2025 dataset (near-duplicate images, duplicate box
 | `notebooks/` | Google Colab notebooks, in the order of the steps (see below) |
 | `results/` | Text reports printed by the notebooks (the numbers in the paper's tables) |
 | `scripts/` | Step 19 (class selection on validation, gate baselines), Step 21 (ensemble, seven-class load) and the export cell for the data files |
-| `data/` | Audit tables (`data/audit/`), file lists of the split, provenance tags and saved detector predictions (no images); see `data/README.md` |
+| `data/` | Audit tables (`data/audit/`), file lists of the split (`data/splits/`) and ground-truth boxes (`data/ground_truth/`); no images. See `data/README.md` |
 
 ## Notebooks
 
@@ -40,9 +40,11 @@ Each notebook starts with notes on how to run it. They were written for a free C
 
 The images are not included. Download WTBs2025 from its record: https://figshare.com/articles/dataset/WTBs2025/28876391 (released by its authors under CC BY 4.0; please cite the dataset article and record). The split and the provenance tags in `data/` refer to images by `<class folder>/images/<file name>`.
 
+The saved detector predictions (YOLO11s seeds 0 to 2 at 640 and 960 px, and RT-DETR-l, on the validation and test images) are in the release [`data-v1`](https://github.com/salmankhalidawan-tech/wtb-risk-triage/releases/tag/data-v1) as `predictions.zip`. Unzip it into `data/` so that the folders `data/predictions/cache*/` exist.
+
 ## Licence
 
-The code is released under the MIT licence (see `LICENSE`). The images remain under the licence of the WTBs2025 record (CC BY 4.0).
+The code is released under the MIT licence (see `LICENSE`). The images remain under the licence of the WTBs2025 record (CC BY 4.0). The second dataset used in Steps 14 and 15 (Foster 2021; Shihavuddin and Chen 2018, both on Mendeley Data) is licensed CC BY-NC 3.0 (non-commercial) and is not redistributed here.
 
 ## Citation
 
