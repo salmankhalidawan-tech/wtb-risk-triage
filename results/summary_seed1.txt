@@ -1,0 +1,19 @@
+Seed 1
+yolo11s_seed1: 91.8 min in this session
+yolo11s_960_ft_seed1: 76.6 min in this session
+yolo11s_seed1 val: mAP50 0.25  mAP50-95 0.128  precision 0.337  recall 0.28
+yolo11s_seed1 test: mAP50 0.19  mAP50-95 0.103  precision 0.282  recall 0.208
+yolo11s_960_ft_seed1 val: mAP50 0.24  mAP50-95 0.123  precision 0.281  recall 0.288
+yolo11s_960_ft_seed1 test: mAP50 0.206  mAP50-95 0.104  precision 0.348  recall 0.215
+test mAP50 by class (640 px | 960 px):
+                        640 px  960 px
+name                                  
+oil leakage              0.514   0.526
+paint cracks             0.119   0.129
+localized damage         0.188   0.231
+lightning strikes        0.249   0.209
+surface stains           0.017   0.026
+erosion                  0.248   0.257
+coating detachment       0.080   0.090
+protective film damage   0.287   0.366
+pinholes                 0.005   0.017

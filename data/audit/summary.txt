@@ -1,0 +1,52 @@
+Found 7544 images under wtbs
+
+== INVENTORY ==
+Image sizes: {(640, 640): 7024, (1280, 1080): 520}
+Images with EXIF: 0/7544
+File dates (top 5): {'2024-04-09': 6754, '2023-04-01': 520, '2025-04-14': 228, '2025-03-13': 39, '2025-04-03': 3}
+Images without a label file: 0; malformed or out-of-range label lines: 0
+Images per class id: {0: 512, 1: 458, 2: 1027, 3: 285, 4: 263, 5: 2799, 6: 1085, 7: 546, 8: 569}
+Boxes per class id: {0: 572, 1: 514, 2: 1254, 3: 354, 4: 298, 5: 4526, 6: 3495, 7: 632, 8: 892}
+Images per top folder: {'coating detachment': 1085, 'erosion': 2799, 'lightning strikes': 285, 'localized damage': 1027, 'oil leakage': 520, 'paint cracks': 447, 'pinholes': 569, 'protective film damage': 549, 'surface stains': 263}
+Images per existing split folder: {'none': 7544}
+File names that look augmented/synthetic (57): ['lightning strikes/images/0GAN.png', 'lightning strikes/images/10GAN.png', 'lightning strikes/images/11GAN.png', 'lightning strikes/images/12GAN.png', 'lightning strikes/images/13GAN.png', 'lightning strikes/images/14GAN.png', 'lightning strikes/images/15GAN.png', 'lightning strikes/images/16GAN.png', 'lightning strikes/images/17GAN.png', 'lightning strikes/images/18GAN.png']
+
+== NEAR-DUPLICATES (flip/rotate/brightness robust) ==
+  hashed 500/7544
+  hashed 1000/7544
+  hashed 1500/7544
+  hashed 2000/7544
+  hashed 2500/7544
+  hashed 3000/7544
+  hashed 3500/7544
+  hashed 4000/7544
+  hashed 4500/7544
+  hashed 5000/7544
+  hashed 5500/7544
+  hashed 6000/7544
+  hashed 6500/7544
+  hashed 7000/7544
+  hashed 7500/7544
+Threshold: 20 of 256 bits. Near-duplicate pairs: 4527
+Groups: 6842 for 7544 images. Groups with >1 image: 117; images inside such groups: 819
+Nearest-neighbour distance histogram (bins of 5 bits, up to 60): [695, 29, 28, 47, 154, 187, 235, 361, 379, 560, 573, 708, 3588]
+If the histogram has a clear gap, set --thr at the gap. Open pairs.csv and eyeball pairs near the threshold.
+
+No train/val/test folders found, so leakage in the authors' split cannot be measured directly.
+
+== GROUPED SPLIT (70/20/10) ==
+New split sizes: {'train': 5275, 'val': 1496, 'test': 773}
+  class 0: {'val': 104, 'test': 70, 'train': 338}
+  class 1: {'train': 323, 'test': 45, 'val': 90}
+  class 2: {'train': 722, 'test': 102, 'val': 203}
+  class 3: {'train': 202, 'val': 53, 'test': 30}
+  class 4: {'train': 185, 'val': 52, 'test': 26}
+  class 5: {'train': 1958, 'val': 560, 'test': 281}
+  class 6: {'train': 765, 'val': 213, 'test': 107}
+  class 7: {'val': 108, 'test': 54, 'train': 384}
+  class 8: {'train': 398, 'test': 58, 'val': 113}
+
+== MANUAL TAGGING SHEETS for 'lightning': 285 images ==
+Open the sheets, look for flipped or rotated twins and odd GAN textures, and fill the last column of the tags CSV.
+
+Done. Outputs are in audit_out

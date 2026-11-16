@@ -1,0 +1,39 @@
+A = first model (640 px), B = second model (960 px). Same validation and test images for all.
+
+===== VAL: percent of true defects that get any box (confidence 0.01), IoU 0.5 =====
+                 class  A only  B only  A+B nms  A+B wbf
+           oil leakage      88      88       88       88
+          paint cracks      40      34       40       40
+      localized damage      49      60       60       56
+     lightning strikes      38      54       54       38
+        surface stains      32      29       36       32
+               erosion      66      70       71       69
+    coating detachment      51      57       59       56
+protective film damage      71      74       79       75
+              pinholes       7      15       16       14
+
+===== VAL: percent of true defects that get any box (confidence 0.01), IoU 0.3 =====
+                 class  A only  B only  A+B nms  A+B wbf
+           oil leakage      88      88       88       88
+          paint cracks      48      38       48       47
+      localized damage      70      79       79       78
+     lightning strikes      38      62       62       46
+        surface stains      36      39       42       39
+               erosion      80      83       85       83
+    coating detachment      64      68       72       67
+protective film damage      88      88       91       89
+              pinholes      17      38       38       34
+
+===== TEST: image-level gate, target recall 80% (cutoff set on val) =====
+                 class                  A only                  B only                 A+B nms                 A+B wbf
+           oil leakage  recall 75%, flagged 0% recall 100%, flagged 1%  recall 75%, flagged 0%  recall 75%, flagged 0%
+          paint cracks          cannot certify          cannot certify          cannot certify          cannot certify
+      localized damage          cannot certify          cannot certify recall 85%, flagged 34% recall 85%, flagged 34%
+     lightning strikes          cannot certify          cannot certify          cannot certify          cannot certify
+        surface stains          cannot certify          cannot certify          cannot certify          cannot certify
+               erosion recall 78%, flagged 34% recall 74%, flagged 32% recall 76%, flagged 33% recall 76%, flagged 33%
+    coating detachment recall 83%, flagged 27% recall 73%, flagged 25% recall 80%, flagged 27% recall 79%, flagged 26%
+protective film damage  recall 75%, flagged 8%  recall 78%, flagged 9%  recall 80%, flagged 9%  recall 78%, flagged 9%
+              pinholes          cannot certify recall 84%, flagged 14% recall 87%, flagged 12% recall 87%, flagged 13%
+
+Classes the gate can certify at 80%: A only: 4 of 9, B only: 5 of 9, A+B nms: 6 of 9, A+B wbf: 6 of 9

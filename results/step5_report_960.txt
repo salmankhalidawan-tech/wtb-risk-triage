@@ -1,0 +1,45 @@
+Exact duplicate true boxes removed: val 318, test 155
+
+===== A. VAL box-level recall (percent), duplicates removed, IoU 0.5 vs 0.3 =====
+                 class  n_true_boxes  any_box@0.01,IoU0.5  right_class@0.05,IoU0.5  any_box@0.01,IoU0.3  right_class@0.05,IoU0.3
+           oil leakage             8                   88                       75                   88                       88
+          paint cracks            98                   34                       18                   38                       22
+      localized damage           257                   60                       30                   79                       41
+     lightning strikes            13                   54                       23                   62                       23
+        surface stains            59                   29                        7                   39                        8
+               erosion           916                   70                       55                   83                       65
+    coating detachment           381                   57                       30                   68                       36
+protective film damage           121                   74                       57                   88                       73
+              pinholes           170                   15                        8                   38                       19
+
+===== B. IMAGE-LEVEL, target recall 80%: threshold calibrated on val, checked on test =====
+                 class  val_pos_imgs  test_pos_imgs       threshold  val_flagged_%  test_recall_%  test_flagged_%
+           oil leakage             8              4           0.259              1            100               1
+          paint cracks            89             45 flag ALL images            100            100             100
+      localized damage           206            102 flag ALL images            100            100             100
+     lightning strikes            11              6 flag ALL images            100            100             100
+        surface stains            53             27 flag ALL images            100            100             100
+               erosion           561            278           0.173             36             74              32
+    coating detachment           215            108           0.024             25             73              25
+protective film damage           108             55           0.074             10             78               9
+              pinholes           110             55           0.012             14             84              14
+Share of ALL test images flagged for at least one class (human review load): 100%
+
+===== B. IMAGE-LEVEL, target recall 90%: threshold calibrated on val, checked on test =====
+                 class  val_pos_imgs  test_pos_imgs       threshold  val_flagged_%  test_recall_%  test_flagged_%
+           oil leakage             8              4 flag ALL images            100            100             100
+          paint cracks            89             45 flag ALL images            100            100             100
+      localized damage           206            102 flag ALL images            100            100             100
+     lightning strikes            11              6 flag ALL images            100            100             100
+        surface stains            53             27 flag ALL images            100            100             100
+               erosion           561            278           0.096             42             86              39
+    coating detachment           215            108 flag ALL images            100            100             100
+protective film damage           108             55           0.036             12             93              12
+              pinholes           110             55 flag ALL images            100            100             100
+Share of ALL test images flagged for at least one class (human review load): 100%
+
+Notes:
+- "flagged" means: the detector found a box of that class at or above the threshold in the image, so a human should look.
+- A class marked "flag ALL images" has too few calibration images to certify that recall, so the gate cannot help there.
+- This is a preview of the conformal gate: with exchangeable data the target recall holds on average, but small classes are noisy.
+- Images of other classes may contain unlabelled defects of this class, so some flags counted as extra are not true errors.
