@@ -1,0 +1,21 @@
+split,cls,name,precision,recall,mAP50,mAP50_95
+val,0,oil leakage,0.0,0.0,0.0,0.0
+val,1,paint cracks,1.0,0.0,0.0,0.0
+val,2,localized damage,0.0,0.0,0.0,0.0
+val,3,lightning strikes,0.0,0.0,0.0,0.0
+val,4,surface stains,1.0,0.0,0.0,0.0
+val,5,erosion,0.095,0.046,0.026,0.008
+val,6,coating detachment,0.016,0.034,0.005,0.001
+val,7,protective film damage,0.0,0.0,0.0,0.0
+val,8,pinholes,1.0,0.0,0.0,0.0
+val,-1,ALL (mean),0.346,0.009,0.003,0.001
+test,0,oil leakage,0.0,0.0,0.0,0.0
+test,1,paint cracks,1.0,0.0,0.0,0.0
+test,2,localized damage,0.0,0.0,0.0,0.0
+test,3,lightning strikes,0.0,0.0,0.0,0.0
+test,4,surface stains,1.0,0.0,0.0,0.0
+test,5,erosion,0.099,0.039,0.03,0.008
+test,6,coating detachment,0.027,0.053,0.012,0.003
+test,7,protective film damage,0.0,0.0,0.0,0.0
+test,8,pinholes,1.0,0.0,0.0,0.0
+test,-1,ALL (mean),0.347,0.01,0.005,0.001

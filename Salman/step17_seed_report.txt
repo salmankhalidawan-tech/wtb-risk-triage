@@ -1,0 +1,39 @@
+Three-seed gate study. Target recall 80%, delta 0.1, 500 random 50/50 splits of 2041 pooled val+test images. Seeds present: [0, 1].
+cert = classes (of 9) where a cutoff can be set in at least 90% of splits.
+union3 / union5 = % of images flagged for a human over 3 headline classes (erosion, coating, film) / 5 classes (adds localized damage, pinholes); an uncertifiable class flags every image.
+reach = % of splits whose test recall reached 80% (high-probability gate); flag = % of images flagged (high-probability gate). eros / coat / film = erosion / coating detachment / protective film.
+
+===== A. PER SEED (n/a = no cutoff could be set) =====
+seed                                  setup cert_plain cert_hp union3_plain union3_hp union5_plain union5_hp reach_eros flag_eros reach_coat flag_coat reach_film flag_film
+   0                           640 px alone          4       3         67.0      73.3        100.0     100.0       82.0      37.1       81.5      28.0       89.0      11.2
+   0                           960 px alone          4       2         69.1      82.1         98.5     100.0       81.4      37.8       76.2      29.1       86.2      10.8
+   0                            both merged          5       3         66.8      71.3         87.3      98.2       83.0      37.3       82.8      29.0       89.4      10.8
+   0 merged + perfect verifier (simulation)          5       3         52.1      54.2         74.0      95.6       83.0      33.9       82.8      13.2       89.4       6.9
+   1                           640 px alone          4       3         67.1      71.9        100.0     100.0       81.6      37.3       83.0      27.2       86.0      11.9
+   1                           960 px alone          3       2         69.4      82.1         98.9     100.0       81.0      37.9       75.2      31.5       87.6      11.3
+   1                            both merged          4       3         67.4      71.4         91.4      99.6       82.2      37.4       84.0      28.4       86.8      11.4
+   1 merged + perfect verifier (simulation)          4       3         52.1      54.1         81.0      99.0       82.2      33.9       84.0      13.3       86.8       6.9
+
+===== B. MEAN +- STANDARD DEVIATION ACROSS 2 SEED(S) =====
+                                        cert_plain     cert_hp union3_plain    union3_hp  union5_plain     union5_hp   reach_eros    flag_eros   reach_coat    flag_coat   reach_film    flag_film
+640 px alone                            4.0 +- 0.0  3.0 +- 0.0  67.1 +- 0.1  72.6 +- 1.0  100.0 +- 0.0  100.0 +- 0.0  81.8 +- 0.3  37.2 +- 0.2  82.3 +- 1.0  27.6 +- 0.6  87.5 +- 2.1  11.5 +- 0.5
+960 px alone                            3.5 +- 0.7  2.0 +- 0.0  69.3 +- 0.2  82.1 +- 0.0   98.7 +- 0.3  100.0 +- 0.0  81.2 +- 0.3  37.8 +- 0.1  75.7 +- 0.7  30.3 +- 1.7  86.9 +- 1.0  11.0 +- 0.4
+both merged                             4.5 +- 0.7  3.0 +- 0.0  67.1 +- 0.4  71.4 +- 0.1   89.3 +- 2.9   98.9 +- 1.0  82.6 +- 0.6  37.3 +- 0.0  83.4 +- 0.9  28.7 +- 0.4  88.1 +- 1.8  11.1 +- 0.5
+merged + perfect verifier (simulation)  4.5 +- 0.7  3.0 +- 0.0  52.1 +- 0.0  54.1 +- 0.1   77.5 +- 5.0   97.3 +- 2.4  82.6 +- 0.6  33.9 +- 0.0  83.4 +- 0.9  13.2 +- 0.0  88.1 +- 1.8   6.9 +- 0.0
+
+===== C. CUTOFF FROM VAL ONLY, CHECKED ON TEST (both merged, 80% target) =====
+ seed                    cls  gate  cutoff  test_recall  test_flagged
+    0                erosion plain   0.231           76            33
+    0                erosion    hp   0.212           77            34
+    0     coating detachment plain   0.042           80            27
+    0     coating detachment    hp   0.031           83            30
+    0 protective film damage plain   0.118           80             9
+    0 protective film damage    hp   0.080           85            10
+    1                erosion plain   0.186           73            32
+    1                erosion    hp   0.177           75            32
+    1     coating detachment plain   0.045           74            24
+    1     coating detachment    hp   0.038           80            27
+    1 protective film damage plain   0.107           80            10
+    1 protective film damage    hp   0.091           84            11
+
+Reading: a class counts as certifiable only if a cutoff can be set; the perfect-verifier row is a simulation, not a detector.

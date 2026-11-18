@@ -1,0 +1,30 @@
+Damage tiles: 2527 | unannotated tiles: 10475 | dirt-only tiles: 468
+Damage tiles with ANY detection (score > 0): 3-class score 70% | all-class score 96%
+(An 80% recall target can only be reached with a cutoff above zero if more than 80% of damage tiles have a detection.)
+
+===== A. WTBs2025 cutoffs applied unchanged to Foster tiles =====
+                                         setup  recall_on_damage_%  flagged_unannotated_%  flagged_dirt_%
+    WTBs2025 cutoffs, no recalibration (plain)                37.0                   11.2             2.6
+WTBs2025 cutoffs, no recalibration (high-prob)                42.4                   13.1             4.1
+
+===== B. Recalibrated with Foster damage tiles (80% target, 500 random splits; evaluated on the other half) =====
+                                                               setup  cutoff_possible_% recall_on_damage_% splits_reaching_80% flagged_unannotated_% flagged_dirt_%
+      recalibrated on half of the damage tiles, 3-class score, plain                  0                  -                   -                     -              -
+  recalibrated on half of the damage tiles, 3-class score, high-prob                  0                  -                   -                     -              -
+    recalibrated on half of the damage tiles, all-class score, plain                100               80.1                 51%                  36.4           21.1
+recalibrated on half of the damage tiles, all-class score, high-prob                100               81.5                 84%                  37.9           23.2
+
+===== C. How many labelled new-site tiles are needed? =====
+                                                       setup  cutoff_possible_%  recall_on_damage_% splits_reaching_80%  flagged_unannotated_%  flagged_dirt_%
+            all-class score, plain, 20 labelled damage tiles                 99                80.5                 56%                   38.4            24.2
+        all-class score, high-prob, 20 labelled damage tiles                 86                89.1                 92%                   49.8            38.7
+            all-class score, plain, 50 labelled damage tiles                100                80.6                 57%                   37.6            22.9
+        all-class score, high-prob, 50 labelled damage tiles                 99                88.1                 95%                   47.3            35.0
+           all-class score, plain, 100 labelled damage tiles                100                80.1                 50%                   36.7            21.7
+       all-class score, high-prob, 100 labelled damage tiles                100                85.0                 90%                   42.5            29.0
+           all-class score, plain, 300 labelled damage tiles                100                79.8                 46%                   36.2            20.9
+       all-class score, high-prob, 300 labelled damage tiles                100                82.8                 88%                   39.5            25.4
+    all-class score, plain, about 1263 labelled damage tiles                100                80.1                 51%                   36.4            21.1
+all-class score, high-prob, about 1263 labelled damage tiles                100                81.5                 84%                   37.9            23.2
+
+Reading: "flagged_unannotated_%" is the price in false flags. Unannotated tiles are healthy candidates, not verified healthy.

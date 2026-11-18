@@ -1,0 +1,74 @@
+Pooled validation + test images: 2041. Each of 500 resamples splits them 50/50 into calibration and test.
+feasible_% = share of resamples where enough calibration images exist to set a cutoff. Other columns use feasible resamples only.
+
+===== A only (640): target recall 80% =====
+                 class  images_of_class  feasible_% mean_recall_% recall>=target_% mean_flagged_%
+           oil leakage               12          93          84.2               70            0.5
+          paint cracks              134           0             -                -              -
+      localized damage              308           1          65.2                0           24.4
+     lightning strikes               17          12          48.7                0            1.9
+        surface stains               80           0             -                -              -
+               erosion              839         100          80.0               50           35.9
+    coating detachment              323         100          80.0               54           25.3
+protective film damage              163         100          81.2               62            9.3
+              pinholes              165           0             -                -              -
+
+===== B only (960): target recall 80% =====
+                 class  images_of_class  feasible_% mean_recall_% recall>=target_% mean_flagged_%
+           oil leakage               12          93          84.3               70            0.5
+          paint cracks              134           0             -                -              -
+      localized damage              308          16          73.1                0           29.0
+     lightning strikes               17           6          43.5                0            1.9
+        surface stains               80           0             -                -              -
+               erosion              839         100          80.0               51           36.2
+    coating detachment              323          99          79.9               51           27.2
+protective film damage              163         100          80.8               58            9.5
+              pinholes              165          71          78.0               42           12.8
+
+===== A+B merged (NMS): target recall 80% =====
+                 class  images_of_class  feasible_% mean_recall_% recall>=target_% mean_flagged_%
+           oil leakage               12          93          84.3               70            0.5
+          paint cracks              134           0             -                -              -
+      localized damage              308          90          79.3               50           31.9
+     lightning strikes               17          25          60.4                0            2.6
+        surface stains               80           0             -                -              -
+               erosion              839         100          80.1               49           35.9
+    coating detachment              323         100          80.0               54           26.0
+protective film damage              163         100          80.9               59            9.1
+              pinholes              165          98          80.1               55           12.6
+
+===== A only (640): target recall 90% =====
+                 class  images_of_class  feasible_% mean_recall_% recall>=target_% mean_flagged_%
+           oil leakage               12           7          89.2               78            0.3
+          paint cracks              134           0             -                -              -
+      localized damage              308           0             -                -              -
+     lightning strikes               17           2          43.5                0            2.1
+        surface stains               80           0             -                -              -
+               erosion              839         100          90.1               52           41.7
+    coating detachment              323           3          81.8                0           30.2
+protective film damage              163          76          89.4               52           13.3
+              pinholes              165           0             -                -              -
+
+===== B only (960): target recall 90% =====
+                 class  images_of_class  feasible_% mean_recall_% recall>=target_% mean_flagged_%
+           oil leakage               12           7          91.0               78            0.2
+          paint cracks              134           0             -                -              -
+      localized damage              308           0             -                -              -
+     lightning strikes               17           1          31.5                0            1.9
+        surface stains               80           0             -                -              -
+               erosion              839         100          90.1               54           42.1
+    coating detachment              323           0             -                -              -
+protective film damage              163         100          90.6               59           12.1
+              pinholes              165           0          75.5                0           14.5
+
+===== A+B merged (NMS): target recall 90% =====
+                 class  images_of_class  feasible_% mean_recall_% recall>=target_% mean_flagged_%
+           oil leakage               12           7          89.2               78            0.2
+          paint cracks              134           0             -                -              -
+      localized damage              308           0             -                -              -
+     lightning strikes               17           3          50.9                0            2.7
+        surface stains               80           0             -                -              -
+               erosion              839         100          90.1               53           42.3
+    coating detachment              323          29          86.1                0           33.8
+protective film damage              163         100          90.8               62           12.3
+              pinholes              165           3          78.2                0           14.1

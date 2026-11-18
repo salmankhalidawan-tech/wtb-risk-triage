@@ -1,0 +1,149 @@
+Three-seed gate study. Target recall 80%, delta 0.1, 500 random 50/50 splits of 2041 pooled val+test images. Seeds present: [0, 1, 2].
+cert = classes (of 9) where a cutoff can be set in at least 90% of splits.
+union3 / union5 = % of images flagged for a human over 3 headline classes (erosion, coating, film) / 5 classes (adds localized damage, pinholes); an uncertifiable class flags every image.
+reach = % of splits whose test recall reached 80% (high-probability gate); flag = % of images flagged (high-probability gate). eros / coat / film = erosion / coating detachment / protective film.
+
+===== A. PER SEED (n/a = no cutoff could be set) =====
+seed                                  setup cert_plain cert_hp union3_plain union3_hp union5_plain union5_hp reach_eros flag_eros reach_coat flag_coat reach_film flag_film
+   0                           640 px alone          4       3         67.0      73.3        100.0     100.0       82.0      37.1       81.5      28.0       89.0      11.2
+   0                           960 px alone          4       2         69.1      82.1         98.5     100.0       81.4      37.8       76.2      29.1       86.2      10.8
+   0                            both merged          5       3         66.8      71.3         87.3      98.2       83.0      37.3       82.8      29.0       89.4      10.8
+   0 merged + perfect verifier (simulation)          5       3         52.1      54.2         74.0      95.6       83.0      33.9       82.8      13.2       89.4       6.9
+   1                           640 px alone          4       3         67.1      71.9        100.0     100.0       81.6      37.3       83.0      27.2       86.0      11.9
+   1                           960 px alone          3       2         69.4      82.1         98.9     100.0       81.0      37.9       75.2      31.5       87.6      11.3
+   1                            both merged          4       3         67.4      71.4         91.4      99.6       82.2      37.4       84.0      28.4       86.8      11.4
+   1 merged + perfect verifier (simulation)          4       3         52.1      54.1         81.0      99.0       82.2      33.9       84.0      13.3       86.8       6.9
+   2                           640 px alone          4       2         66.5      74.5        100.0     100.0       83.6      36.3       80.6      28.2       87.8      11.0
+   2                           960 px alone          3       3         67.3      73.6         99.7     100.0       81.6      36.8       81.2      28.3       85.6      10.7
+   2                            both merged          5       3         66.4      70.5         93.6      99.7       83.6      36.5       84.4      27.8       87.0      10.8
+   2 merged + perfect verifier (simulation)          5       3         52.1      54.1         86.3      99.3       83.6      34.0       84.4      13.2       87.0       6.9
+
+===== B. MEAN +- STANDARD DEVIATION ACROSS 3 SEED(S) =====
+                                        cert_plain     cert_hp union3_plain    union3_hp  union5_plain     union5_hp   reach_eros    flag_eros   reach_coat    flag_coat   reach_film    flag_film
+640 px alone                            4.0 +- 0.0  2.7 +- 0.6  66.9 +- 0.3  73.2 +- 1.3  100.0 +- 0.0  100.0 +- 0.0  82.4 +- 1.1  36.9 +- 0.5  81.7 +- 1.2  27.8 +- 0.5  87.6 +- 1.5  11.3 +- 0.5
+960 px alone                            3.3 +- 0.6  2.3 +- 0.6  68.6 +- 1.2  79.2 +- 4.9   99.1 +- 0.6  100.0 +- 0.0  81.3 +- 0.3  37.5 +- 0.6  77.6 +- 3.2  29.6 +- 1.7  86.5 +- 1.0  10.9 +- 0.3
+both merged                             4.7 +- 0.6  3.0 +- 0.0  66.9 +- 0.5  71.1 +- 0.5   90.8 +- 3.2   99.2 +- 0.9  82.9 +- 0.7  37.1 +- 0.5  83.7 +- 0.9  28.4 +- 0.6  87.7 +- 1.4  11.0 +- 0.4
+merged + perfect verifier (simulation)  4.7 +- 0.6  3.0 +- 0.0  52.1 +- 0.0  54.1 +- 0.1   80.4 +- 6.2   98.0 +- 2.0  82.9 +- 0.7  34.0 +- 0.0  83.7 +- 0.9  13.2 +- 0.0  87.7 +- 1.4   6.9 +- 0.0
+
+===== C. CUTOFF FROM VAL ONLY, CHECKED ON TEST (both merged, 80% target) =====
+ seed                    cls  gate  cutoff  test_recall  test_flagged
+    0                erosion plain   0.231           76            33
+    0                erosion    hp   0.212           77            34
+    0     coating detachment plain   0.042           80            27
+    0     coating detachment    hp   0.031           83            30
+    0 protective film damage plain   0.118           80             9
+    0 protective film damage    hp   0.080           85            10
+    1                erosion plain   0.186           73            32
+    1                erosion    hp   0.177           75            32
+    1     coating detachment plain   0.045           74            24
+    1     coating detachment    hp   0.038           80            27
+    1 protective film damage plain   0.107           80            10
+    1 protective film damage    hp   0.091           84            11
+    2                erosion plain   0.205           75            32
+    2                erosion    hp   0.188           78            34
+    2     coating detachment plain   0.036           82            26
+    2     coating detachment    hp   0.029           85            28
+    2 protective film damage plain   0.141           75             9
+    2 protective film damage    hp   0.106           78            10
+
+Reading: a class counts as certifiable only if a cutoff can be set; the perfect-verifier row is a simulation, not a detector.
+
+======================================================================
+
+ seed                                  setup  oil leak_pl  oil leak_hp  paint cr_pl  paint cr_hp  localize_pl  localize_hp  lightnin_pl  lightnin_hp  surface _pl  surface _hp  erosion_pl  erosion_hp  coating _pl  coating _hp  protecti_pl  protecti_hp  pinholes_pl  pinholes_hp
+    0                           640 px alone           93            0            0            0            1            0           12            0            0            0         100         100          100           93          100          100            0            0
+    0                           960 px alone           93            0            0            0           16            1            6            0            0            0         100         100           99           64          100          100           71            8
+    0                            both merged           93            0            0            0           90           30           25            0            0            0         100         100          100          100          100          100           98           50
+    0 merged + perfect verifier (simulation)           93            0            0            0           90           30           25            0            0            0         100         100          100          100          100          100           98           50
+    1                           640 px alone           93            0            0            0            0            0           29            1            0            0         100         100          100           98          100          100            0            0
+    1                           960 px alone           51            0            0            0           29            1            0            0            0            0         100         100           99           69          100          100           24            1
+    1                            both merged           93            0            0            0           77           14           29            1            0            0         100         100          100          100          100          100           84           18
+    1 merged + perfect verifier (simulation)           93            0            0            0           77           14           29            1            0            0         100         100          100          100          100          100           84           18
+    2                           640 px alone           93            0            0            0            0            0            1            0            0            0         100         100          100           89          100          100            0            0
+    2                           960 px alone           51            0            0            0            2            0            0            0            0            0         100         100          100           93          100          100           57            4
+    2                            both merged           93            0            0            0           50            6            4            0            0            0         100         100          100          100          100          100           91           33
+    2 merged + perfect verifier (simulation)           93            0            0            0           50            6            4            0            0            0         100         100          100          100          100          100           91           33
+
+======================================================================
+
+Step 18. Both merged, 80% target. Protocols: inside val only / inside test only = random halves used as calibration and test; val -> test = cutoff from val images, checked on test images.
+feasible = % of splits with a cutoff; mean_recall = mean test recall %; reach80 = % of splits with recall >= 80%; flagged = % of images flagged (NaN = not applicable).
+
+===== PER SEED =====
+ seed         protocol                    cls  gate  feasible  mean_recall  reach80  flagged
+    0  inside val only                erosion plain     100.0         79.8     48.0     35.9
+    0  inside val only                erosion    hp     100.0         82.7     80.6     37.6
+    0  inside val only     coating detachment plain     100.0         80.2     54.8     25.5
+    0  inside val only     coating detachment    hp      98.8         84.8     84.2     29.6
+    0  inside val only protective film damage plain     100.0         81.3     58.6      9.2
+    0  inside val only protective film damage    hp     100.0         87.5     88.8     11.5
+    0 inside test only                erosion plain     100.0         80.2     53.8     35.5
+    0 inside test only                erosion    hp     100.0         84.3     83.4     37.8
+    0 inside test only     coating detachment plain      98.4         80.9     58.5     28.4
+    0 inside test only     coating detachment    hp      51.8         82.2     74.5     31.7
+    0 inside test only protective film damage plain     100.0         80.8     57.6      9.4
+    0 inside test only protective film damage    hp     100.0         89.5     86.2     11.2
+    0      val -> test                erosion plain     100.0         75.5      NaN     32.9
+    0      val -> test                erosion    hp     100.0         77.3      NaN     33.8
+    0      val -> test     coating detachment plain     100.0         79.6      NaN     26.6
+    0      val -> test     coating detachment    hp     100.0         83.3      NaN     29.6
+    0      val -> test protective film damage plain     100.0         80.0      NaN      9.0
+    0      val -> test protective film damage    hp     100.0         85.5      NaN     10.0
+    1  inside val only                erosion plain     100.0         79.8     49.2     36.2
+    1  inside val only                erosion    hp     100.0         82.8     82.2     37.7
+    1  inside val only     coating detachment plain     100.0         80.5     57.0     24.3
+    1  inside val only     coating detachment    hp      99.0         84.9     81.2     28.3
+    1  inside val only protective film damage plain     100.0         80.9     58.2     10.2
+    1  inside val only protective film damage    hp      99.0         87.4     88.1     11.9
+    1 inside test only                erosion plain     100.0         80.1     51.4     35.6
+    1 inside test only                erosion    hp     100.0         84.2     84.2     38.1
+    1 inside test only     coating detachment plain      98.6         80.5     59.0     28.6
+    1 inside test only     coating detachment    hp      61.6         83.3     77.6     33.0
+    1 inside test only protective film damage plain     100.0         81.0     57.8     10.7
+    1 inside test only protective film damage    hp      99.6         89.2     86.9     14.2
+    1      val -> test                erosion plain     100.0         73.0      NaN     31.8
+    1      val -> test                erosion    hp     100.0         74.8      NaN     32.5
+    1      val -> test     coating detachment plain     100.0         74.1      NaN     24.4
+    1      val -> test     coating detachment    hp     100.0         79.6      NaN     26.9
+    1      val -> test protective film damage plain     100.0         80.0      NaN     10.3
+    1      val -> test protective film damage    hp     100.0         83.6      NaN     10.7
+    2  inside val only                erosion plain     100.0         79.8     50.0     35.1
+    2  inside val only                erosion    hp     100.0         82.8     79.0     36.7
+    2  inside val only     coating detachment plain     100.0         80.4     58.2     25.5
+    2  inside val only     coating detachment    hp      99.2         85.0     85.3     29.0
+    2  inside val only protective film damage plain     100.0         81.5     61.6      9.0
+    2  inside val only protective film damage    hp     100.0         87.6     89.4     10.8
+    2 inside test only                erosion plain     100.0         80.2     54.0     34.9
+    2 inside test only                erosion    hp     100.0         84.3     84.2     37.5
+    2 inside test only     coating detachment plain     100.0         81.0     56.6     25.8
+    2 inside test only     coating detachment    hp      79.0         85.1     82.5     29.4
+    2 inside test only protective film damage plain     100.0         81.2     58.6     10.4
+    2 inside test only protective film damage    hp     100.0         90.0     89.4     13.3
+    2      val -> test                erosion plain     100.0         74.8      NaN     32.1
+    2      val -> test                erosion    hp     100.0         78.1      NaN     33.5
+    2      val -> test     coating detachment plain     100.0         82.4      NaN     25.7
+    2      val -> test     coating detachment    hp     100.0         85.2      NaN     28.1
+    2      val -> test protective film damage plain     100.0         74.5      NaN      9.1
+    2      val -> test protective film damage    hp     100.0         78.2      NaN      9.9
+
+===== MEAN OVER 3 SEED(S) =====
+                                               feasible  mean_recall  reach80  flagged
+protocol         cls                    gate                                          
+inside val only  erosion                plain     100.0         79.8     49.1     35.7
+                                        hp        100.0         82.8     80.6     37.3
+                 coating detachment     plain     100.0         80.4     56.7     25.1
+                                        hp         99.0         84.9     83.6     29.0
+                 protective film damage plain     100.0         81.2     59.5      9.5
+                                        hp         99.7         87.5     88.8     11.4
+inside test only erosion                plain     100.0         80.2     53.1     35.4
+                                        hp        100.0         84.3     83.9     37.8
+                 coating detachment     plain      99.0         80.8     58.1     27.6
+                                        hp         64.1         83.5     78.2     31.4
+                 protective film damage plain     100.0         81.0     58.0     10.2
+                                        hp         99.9         89.6     87.5     12.9
+val -> test      erosion                plain     100.0         74.5      NaN     32.3
+                                        hp        100.0         76.7      NaN     33.3
+                 coating detachment     plain     100.0         78.7      NaN     25.6
+                                        hp        100.0         82.7      NaN     28.2
+                 protective film damage plain     100.0         78.2      NaN      9.5
+                                        hp        100.0         82.4      NaN     10.2
