@@ -1,0 +1,42 @@
+Step 27. Tamper-evident risk certificate (Merkle roots + Ed25519 signature + recalibration log)
+
+===== A. DATA ROOTS =====
+split  images  distinct_contents                        root
+train    5112               5101 c5b324d503939f920ec0ccc1...
+ valA     683                683 b2d8b45ad38641a4dfd28a7f...
+ valB     678                678 0829c0a968ed29064275c4d3...
+ test     680                680 d5f5f7a229fe94e041472888...
+
+Identical file contents shared between splits (exact duplicates): {'train~valB': 0, 'train~valA': 0, 'train~test': 0, 'valA~test': 0, 'valB~test': 0, 'valA~valB': 0}
+
+===== B. CERTIFIED CUTOFFS (high-probability gate, alpha 0.2, delta 0.1, calibration = valB, classifier seed 0) =====
+                   cls  n_cal  hp_cutoff  plain_cutoff
+               erosion    280   0.869629      0.896484
+    coating detachment    107   0.210327      0.381348
+protective film damage     54   0.672363      0.816895
+      localized damage    103   0.192871      0.258789
+              pinholes     55   0.433105      0.718262
+          paint cracks     44   0.053802      0.177979
+        surface stains     26   0.023727      0.072510
+
+===== C. TAMPER TESTS =====
+                                                          test  detected                                                                                                                                  reasons
+                  T1 one byte of one calibration image flipped      True                                                                                                          data root of split valB differs
+                              T2 one calibration image removed      True                                                                                                          data root of split valB differs
+                  T3 a test image added to the calibration set      True                                                             data root of split valB differs; calibration and test share identical images
+                     T4 a training image added to the test set      True                                                         data root of split test differs; training images are also in calibration or test
+                          T5 weights replaced by another model      True                                                                                      weight file runs/clf_convnext_seed0/best.pt differs
+                                        T6 score file replaced      True                                                                                                                       score file differs
+T7 a cutoff lowered by 0.05 in the certificate (old signature)      True signature invalid (certificate was changed or not signed by this key); cutoffs recomputed from the scores differ from the certified ones
+           T8 alpha changed in the certificate (old signature)      True                                            signature invalid (certificate was changed or not signed by this key); alpha or delta differs
+                     T9 certificate re-signed with another key      True                                            signature invalid (certificate was changed or not signed by this key); alpha or delta differs
+   T10 gate run with a different cutoff than the certified one      True                                                                        cutoffs recomputed from the scores differ from the certified ones
+                               T11 gate run with another alpha      True                                                                                                                   alpha or delta differs
+
+detected 11 of 11; untouched certificate accepted: True
+
+===== D. COST =====
+images hashed: 7153 (0.39 GB) in 2 s; four Merkle roots 20 ms; weights fingerprinted (12 files) 32.9 s
+certificate 2577 bytes, signature 64 bytes, signing 1.53 ms, verification from stored hashes 18 ms
+inclusion proof for one calibration image: 10 hashes = 320 bytes, valid True, foreign image accepted False
+recalibration log: intact accepted True, one entry edited accepted False, first entry removed accepted False

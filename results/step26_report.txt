@@ -1,0 +1,92 @@
+Step 26. Scene-cue check of the image classifier (valB + test, 1358 images). Boxes cover on average 3.8% of an image (median 0.1%).
+
+===== A. AUROC OF THE CLASSIFIER PER CLASS (one class against images without it) UNDER FOUR VERSIONS OF THE IMAGE =====
+drop_gt = original minus mask_gt (defect boxes removed); drop_rand = original minus mask_rand (same-size boxes elsewhere). A scene-driven score has a small drop_gt.
+ seed                    cls  n_pos  original  mask_gt  mask_rand  only_gt  drop_gt  drop_rand
+    0           paint cracks     89     0.924    0.818      0.883    0.589    0.106      0.041
+    0       localized damage    205     0.899    0.865      0.897    0.810    0.034      0.002
+    0         surface stains     53     0.932    0.887      0.922    0.720    0.045      0.010
+    0                erosion    558     0.984    0.948      0.977    0.776    0.036      0.007
+    0     coating detachment    215     0.914    0.893      0.915    0.774    0.021     -0.001
+    0 protective film damage    109     0.989    0.984      0.989    0.645    0.005      0.000
+    0               pinholes    110     0.991    0.975      0.990    0.518    0.016      0.001
+    1           paint cracks     89     0.909    0.835      0.889    0.581    0.074      0.020
+    1       localized damage    205     0.889    0.822      0.884    0.770    0.067      0.005
+    1         surface stains     53     0.915    0.886      0.929    0.806    0.029     -0.014
+    1                erosion    558     0.986    0.969      0.983    0.769    0.017      0.003
+    1     coating detachment    215     0.930    0.913      0.930    0.753    0.017      0.000
+    1 protective film damage    109     0.991    0.986      0.989    0.627    0.005      0.002
+    1               pinholes    110     0.991    0.982      0.992    0.602    0.009     -0.001
+    2           paint cracks     89     0.933    0.863      0.918    0.698    0.070      0.015
+    2       localized damage    205     0.909    0.874      0.905    0.803    0.035      0.004
+    2         surface stains     53     0.944    0.910      0.941    0.795    0.034      0.003
+    2                erosion    558     0.990    0.977      0.988    0.777    0.013      0.002
+    2     coating detachment    215     0.932    0.913      0.928    0.752    0.019      0.004
+    2 protective film damage    109     0.990    0.982      0.990    0.663    0.008      0.000
+    2               pinholes    110     0.990    0.982      0.990    0.749    0.008      0.000
+
+===== B. MEAN OVER SEEDS =====
+                        original  mask_gt  mask_rand  only_gt  drop_gt  drop_rand
+cls                                                                              
+paint cracks               0.922    0.839      0.897    0.623    0.083      0.025
+localized damage           0.899    0.854      0.895    0.794    0.045      0.004
+surface stains             0.930    0.894      0.931    0.774    0.036     -0.000
+erosion                    0.987    0.965      0.983    0.774    0.022      0.004
+coating detachment         0.925    0.906      0.924    0.760    0.019      0.001
+protective film damage     0.990    0.984      0.989    0.645    0.006      0.001
+pinholes                   0.991    0.980      0.991    0.623    0.011      0.000
+
+===== C. MEDIAN SCORE OF THE IMAGES THAT CONTAIN THE CLASS, AND OF THE OTHER IMAGES (original) =====
+ seed                    cls  median_pos_original  median_pos_mask_gt  median_pos_mask_rand  median_pos_only_gt  median_neg_original
+    0           paint cracks                0.805               0.253                 0.433               0.106                0.012
+    0       localized damage                0.592               0.622                 0.701               0.974                0.010
+    0         surface stains                0.669               0.558                 0.628               0.127                0.004
+    0                erosion                0.992               0.838                 0.982               0.149                0.004
+    0     coating detachment                0.835               0.798                 0.809               0.278                0.008
+    0 protective film damage                0.932               0.863                 0.919               0.022                0.003
+    0               pinholes                0.988               0.972                 0.984               0.008                0.003
+    1           paint cracks                0.772               0.428                 0.465               0.001                0.001
+    1       localized damage                0.688               0.715                 0.790               0.997                0.001
+    1         surface stains                0.398               0.111                 0.427               0.014                0.001
+    1                erosion                0.999               0.996                 0.999               0.248                0.002
+    1     coating detachment                0.953               0.920                 0.936               0.168                0.002
+    1 protective film damage                0.994               0.991                 0.992               0.002                0.001
+    1               pinholes                0.997               0.991                 0.996               0.004                0.001
+    2           paint cracks                0.458               0.102                 0.273               0.021                0.001
+    2       localized damage                0.781               0.829                 0.866               0.994                0.003
+    2         surface stains                0.738               0.498                 0.783               0.040                0.001
+    2                erosion                0.999               0.993                 0.998               0.412                0.003
+    2     coating detachment                0.820               0.784                 0.784               0.063                0.003
+    2 protective film damage                0.993               0.986                 0.991               0.023                0.001
+    2               pinholes                0.993               0.973                 0.992               0.019                0.001
+
+===== D. HIGH-PROBABILITY GATE ON ALL CLASSES, ORIGINAL IMAGES (500 splits, class = main class of the image) =====
+share_with_cutoff = % of splits in which a cutoff exists; reach_80 = % of splits (with a cutoff) whose test recall is at least 80 percent
+ seed                    cls  n_images  certifiable  share_with_cutoff  reach_80  mean_recall
+    0            oil leakage         8        False                  0       NaN          NaN
+    0           paint cracks        89         True                100      86.0         87.6
+    0       localized damage       205         True                100      86.0         85.3
+    0      lightning strikes        11        False                  0       NaN          NaN
+    0         surface stains        53         True                100      87.0         89.3
+    0                erosion       558         True                100      83.0         83.1
+    0     coating detachment       215         True                100      85.0         85.0
+    0 protective film damage       109         True                100      85.0         86.9
+    0               pinholes       110         True                100      85.0         86.5
+    1            oil leakage         8        False                  0       NaN          NaN
+    1           paint cracks        89         True                100      86.0         87.5
+    1       localized damage       205         True                100      86.0         85.1
+    1      lightning strikes        11        False                  0       NaN          NaN
+    1         surface stains        53         True                100      90.0         89.9
+    1                erosion       558         True                100      87.0         83.9
+    1     coating detachment       215         True                100      85.0         85.2
+    1 protective film damage       109         True                100      87.0         87.2
+    1               pinholes       110         True                100      83.0         86.3
+    2            oil leakage         8        False                  0       NaN          NaN
+    2           paint cracks        89         True                100      89.0         87.8
+    2       localized damage       205         True                100      86.0         85.1
+    2      lightning strikes        11        False                  0       NaN          NaN
+    2         surface stains        53         True                100      85.0         89.5
+    2                erosion       558         True                100      89.0         83.3
+    2     coating detachment       215         True                100      83.0         85.0
+    2 protective film damage       109         True                100      88.0         87.3
+    2               pinholes       110         True                100      84.0         86.4
